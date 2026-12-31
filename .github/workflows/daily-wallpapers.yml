@@ -1,0 +1,56 @@
+name: Daily Wallpaper Curation
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      per_category:
+        description: 'New wallpapers to fetch per category'
+        required: false
+        default: '4'
+
+permissions:
+  contents: write
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: python3 -m pip install --upgrade pillow
+
+      - name: Verify curation tests before run
+        run: python3 -m unittest -v scripts/test_curate.py
+
+      - name: Curate pure ultra-HD wallpapers
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PER_CATEGORY: ${{ github.event.inputs.per_category || '4' }}
+        run: |
+          python3 scripts/curate.py --per-category "$PER_CATEGORY"
+
+      - name: Validate updated feed contract
+        run: python3 -m unittest -v scripts/test_curate.py
+
+      - name: Commit & push updated data/wallpapers.json
+        run: |
+          if git diff --quiet data/wallpapers.json; then
+            echo "No new wallpapers added."
+            exit 0
+          fi
+          git config user.name "tayf-curator[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wallpapers.json
+          git commit -m "chore(feed): daily curated wallpapers ($(date -u +%Y-%m-%d))"
+          git push

@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+keystore.properties
+*.jks
+*.keystore
+__pycache__/
+fonts-src/ReadexPro.ttf

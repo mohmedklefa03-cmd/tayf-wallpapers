@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- طَيْف: three spectrum arcs rising over a horizon line (monoline). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M32,66 A22,22 0 0 1 76,66"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="32" android:startY="66" android:endX="76" android:endY="66">
+                <item android:offset="0" android:color="#FF7C5CFF" />
+                <item android:offset="0.5" android:color="#FF3EC6FF" />
+                <item android:offset="1" android:color="#FF4BF0C8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M40,66 A14,14 0 0 1 68,66"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFF5F7FC"
+        android:strokeAlpha="0.85"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M48,66 A6,6 0 0 1 60,66"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFB86B"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M30,74 L78,74"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFA6B0C8"
+        android:strokeAlpha="0.6"
+        android:fillColor="#00000000" />
+</vector>
